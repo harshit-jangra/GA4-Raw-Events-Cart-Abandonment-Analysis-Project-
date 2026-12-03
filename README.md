@@ -13,12 +13,12 @@
 | # | Section | What's inside |
 |---|---|---|
 | 1 | [Business Problem](#1-business-problem) | The problem and what was asked |
-| 2 | [Approach](#2-approach) | Questions I investigated, steps, tools, statistical test |
-| 3 | [Key Definitions](#3-key-definitions) | Terms defined the way I used them (some differ from the usual meaning) |
-| 4 | [Limitations of Data](#4-limitations-of-data) | Data issues, why cart value was not used, analysis limits |
-| 5 | [Findings](#5-findings) | Key numbers and what I found |
-| 6 | [Recommendations](#6-recommendations) | What to do next, and who needs to act |
-| 7 | [Dashboard](#7-dashboard) | 3 dashboard pages and downloads |
+| 2 | [Dashboard](#7-dashboard) | 3 dashboard pages and downloads |
+| 3 | [Approach](#2-approach) | Questions I investigated, steps, tools, statistical test |
+| 4 | [Key Definitions](#3-key-definitions) | Terms defined the way I used them (some differ from the usual meaning) |
+| 5 | [Limitations of Data](#4-limitations-of-data) | Data issues, why cart value was not used, analysis limits |
+| 6 | [Findings](#5-findings) | Key numbers and what I found |
+| 7 | [Recommendations](#6-recommendations) | What to do next, and who needs to act |
 | 8 | [Repository Structure](#8-repository-structure) | Which file is where |
 | 9 | [About me ](#10-author) | Who am i & what i do  |
 
@@ -39,9 +39,27 @@
 
 ---
 
-## 2. Approach
+## 2. Dashboard
 
-### 2.1 Questions I investigated
+**Download:** [Power BI file (.pbix)](Dashboard%20Files/Cart%20Abandonment%20Analysis%20Dashboard.pbix) · [PDF version](Dashboard%20Files/Cart%20Abandonment%20Analysis%20Dashboard.pdf)
+
+**Page 1: Overview** (KPIs, shopping steps, weekly trend, abandonment by group)
+
+![Page 1 Overview](Images/Screenshot%20-%20Page%201%20%28%20Overview%20%29.png)
+
+**Page 2: Money Impact** (lost revenue, recovery slider, buy-back in 7 days, cart-value tiers)
+
+![Page 2 Money Impact](Images/Screenshot%20-%20Page%202%20%28%20Money%20Impact%20%29.png)
+
+**Page 3: Solution** (statistical test, user activity, checkout drop-off, categories, limitations, recommendations)
+
+![Page 3 Solution](Images/Screenshot%20-%20Page%203%20%28%20Solution%20%29.png)
+
+---
+
+## 3. Approach
+
+### 3.1 Questions I investigated
 
 - The brief was short, so I broke it into these questions myself.
 
@@ -55,7 +73,7 @@
 | 6 | Is the new vs returning gap real, or just chance? | [Statistical test](#24-statistical-test) |
 | 7 | What should the business do next? | [Recommendations](#6-recommendations) |
 
-### 2.2 Workflow
+### 3.2 Workflow
 
 | Step | Tool | What I did | File |
 |---|---|---|---|
@@ -70,14 +88,14 @@
 | 9 | Power BI (DAX) | Built a 3-page dashboard with slicers, page navigation and a recovery slider | [.pbix file](Dashboard%20Files/Cart%20Abandonment%20Analysis%20Dashboard.pbix) |
 | 10 | Power BI | Added findings, limitations and recommendations to the Solution page | [PDF version](Dashboard%20Files/Cart%20Abandonment%20Analysis%20Dashboard.pdf) |
 
-### 2.3 Lost revenue and recovery scenario
+### 3.3 Lost revenue and recovery scenario
 
 - **Potential lost revenue** = abandoned visits × average order value = 12,325 × $81.45 ≈ **$1.00M**
 - **Why not use cart value?** It is not realistic. See [Why cart value was not used](#42-why-cart-value-was-not-used)
 - **Recovery slider (dashboard):** default 8% recovered = **+$80.31K** (total revenue $442.42K)
 - **Rule of thumb:** every 10% recovered ≈ **+$100K** (about +28% revenue)
 
-### 2.4 Statistical test
+### 3.4 Statistical test
 
 | | |
 |---|---|
@@ -88,7 +106,7 @@
 | **Reading** | New visitors' odds of abandoning are about 2.6× returning visitors' (odds, not probability) |
 | **Limit** | Only visitor type is in the model. The gap holds inside every device and traffic source (new 85.7 – 89.2%, returning 67.7 – 75.8%), so those don't explain it. Shows association, not cause |
 
-### 2.5 Main data table
+### 3.5 Main data table
 
 One row per visit · 360,129 rows
 
@@ -101,7 +119,7 @@ One row per visit · 360,129 rows
 
 ---
 
-## 3. Key Definitions
+## 4. Key Definitions
 
 Some of these differ from the usual market meaning or have data issues, so read them before the findings.
 
@@ -126,9 +144,9 @@ Some of these differ from the usual market meaning or have data issues, so read 
 
 ---
 
-## 4. Limitations of Data
+## 5. Limitations of Data
 
-### 4.1 Data issues
+### 5.1 Data issues
 
 | # | Issue | What I found | What I did / impact |
 |---|---|---|---|
@@ -141,7 +159,7 @@ Some of these differ from the usual market meaning or have data issues, so read 
 | 7 | Item matching failed | Only 2,510 of 14,072 purchased items (18%) had a matching add-to-cart in the same visit | Category analysis is done per visit, not per item, so categories overlap |
 | 8 | Coupons barely recorded | Coupons appear in only about 3K of the 4.2M events (0.07%) | Not analysed. Can't tell whether discounts help |
 
-### 4.2 Why cart value was not used
+### 5.2 Why cart value was not used
 
 | Step | Number |
 |---|---|
@@ -159,7 +177,7 @@ Some of these differ from the usual market meaning or have data issues, so read 
 
 **What I did instead:** potential lost revenue = abandoned visits × AOV = **$1.00M**.
 
-### 4.3 Analysis limits
+### 5.3 Analysis limits
 
 | # | Limit | Meaning |
 |---|---|---|
@@ -171,9 +189,9 @@ Some of these differ from the usual market meaning or have data issues, so read 
 
 ---
 
-## 5. Findings
+## 6. Findings
 
-### 5.1 Key numbers
+### 6.1 Key numbers
 
 | Metric | Value |
 |---|---|
@@ -190,7 +208,7 @@ Some of these differ from the usual market meaning or have data issues, so read 
 | Average order value | $81.45 |
 | **Potential lost revenue** | **$1.00M** (about 2.8× actual revenue) |
 
-### 5.2 What I found
+### 6.2 What I found
 
 | # | Finding | Evidence | Check it in |
 |---|---|---|---|
@@ -209,7 +227,7 @@ Some of these differ from the usual market meaning or have data issues, so read 
 
 ---
 
-## 6. Recommendations
+## 7. Recommendations
 
 | # | Recommendation | Why | Type |
 |---|---|---|---|
@@ -223,23 +241,6 @@ Some of these differ from the usual market meaning or have data issues, so read 
 - **Before rollout:** recommendations 2 and 3 must be validated by A/B tests
 - **Potential impact:** every 10% of abandoned value recovered ≈ **+$100K** (about +28% revenue)
 
----
-
-## 7. Dashboard
-
-**Download:** [Power BI file (.pbix)](Dashboard%20Files/Cart%20Abandonment%20Analysis%20Dashboard.pbix) · [PDF version](Dashboard%20Files/Cart%20Abandonment%20Analysis%20Dashboard.pdf)
-
-**Page 1: Overview** (KPIs, shopping steps, weekly trend, abandonment by group)
-
-![Page 1 Overview](Images/Screenshot%20-%20Page%201%20%28%20Overview%20%29.png)
-
-**Page 2: Money Impact** (lost revenue, recovery slider, buy-back in 7 days, cart-value tiers)
-
-![Page 2 Money Impact](Images/Screenshot%20-%20Page%202%20%28%20Money%20Impact%20%29.png)
-
-**Page 3: Solution** (statistical test, user activity, checkout drop-off, categories, limitations, recommendations)
-
-![Page 3 Solution](Images/Screenshot%20-%20Page%203%20%28%20Solution%20%29.png)
 
 ---
 
