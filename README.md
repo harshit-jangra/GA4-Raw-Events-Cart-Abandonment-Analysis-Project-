@@ -4,7 +4,7 @@
 
 - **Tools:** BigQuery SQL · Python (pandas, statsmodels) · Power BI (DAX) · Excel
 - **Data:** Google Merchandise Store GA4 sample data, 1 Nov 2020 – 31 Jan 2021 ([source](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset))
-- **Size:** 360,129 visits (sessions) · 270K users · 15.2K visits with an item added to the cart
+- **Size:** 4.2 million raw events · 360,129 visits (sessions) · 270K users · 3 months data
 
 ---
 
